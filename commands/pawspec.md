@@ -57,4 +57,4 @@ For each story, follow `paw-spec` Write stories steps 4–5. Pre-fill answers fr
 - Stories written: ID, title, path.
 - Open questions per story.
 - Candidates marked out of scope or dropped.
-- Next step: the user reviews and approves each story; approved stories can then be broken into contracts with the `paw-contract` skill.
+- Next step: the user reviews and approves each story, then plans approved stories with `/pawplan`.
