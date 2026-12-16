@@ -63,15 +63,16 @@ Skills read project settings from a `## paw` section in the target project's `CL
 |---|---|
 | `service` | Name of the service this repo implements. Its contracts live in `{contracts}/{service}/`. Must match the name other repos use for it in their `services`. Omitted in a parent-directory CLAUDE.md. |
 | `vault` | Knowledge vault root for the project. |
-| `vault/specs` | Functional and non-functional specs. Must stay syncable to the project's central knowledge base (e.g. Confluence). The spec-authoring skill owns the exact layout. |
+| `vault/specs` | Functional and non-functional specs. Must stay syncable to the project's central knowledge base (e.g. Confluence). The spec-authoring skill owns the exact layout, but must assign story and acceptance criterion IDs as defined by the `paw-contract` skill. |
 | `vault/input` | Files supplied as input, e.g. source material for a PRD or inputs for a task. Skills read from here and never modify it. |
 | `vault/output` | Files produced by the agent. |
-| `contracts` | Contracts the agent builds against, with one directory per service: `{contracts}/{service}/`. |
+| `contracts` | Atomic units of work the agent builds against, with one directory per service: `{contracts}/{service}/`. Format and rules: the `paw-contract` skill. |
 | `services` | Name → path of every other service the project interacts with. Excludes `service`, except in a parent-directory CLAUDE.md, where it lists every repo. |
 
 - Paths are relative to the directory containing the CLAUDE.md.
 - If a required setting is missing, the skill must stop, ask the user for the value, and then offer to add it to the target project's `## paw` section. Never fall back to a guessed default.
 - Any change to these keys or their meaning must be applied to every skill that reads them in the same change.
+- Any skill, command, or agent that reads or writes contracts must load the `paw-contract` skill.
 
 ## Verification
 
