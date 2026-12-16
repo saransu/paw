@@ -8,17 +8,12 @@ A contract is one atomic task for one service: small enough to implement and ver
 
 ## IDs
 
-IDs are assigned in the spec and used everywhere.
+Story and acceptance criterion IDs are defined by the `paw-spec` skill (e.g. story `ORD-01`, acceptance criterion `ORD-01-AC02`). Load it for the ID rules; never assign spec IDs here.
 
 | ID | Format | Example |
 |---|---|---|
-| Story | `{MOD}-{NN}`: `MOD` is the first three letters of the module name, uppercase; `NN` is two digits, incremented per module. | `ORD-01` |
-| Acceptance criterion | `AC{NN}`: two digits, numbered per story. Written in full as `{storyID}-AC{NN}`. | `ORD-01-AC02` |
-| Contract | `{service}/{storyID}-{acID}-{slug}`: the contract's path under `{contracts}` without `.md`. | `api/ORD-01-AC02-create-order-endpoint` |
+| Contract | `{service}/{storyID}-{acID}-{slug}`: the contract's path under `{contracts}` without `.md`, where `{acID}` is the `AC{NN}` part of the acceptance criterion ID. | `api/ORD-01-AC02-create-order-endpoint` |
 
-- Module codes use the letters of the module name only, ignoring spaces and punctuation (`Sale Order` → `SAL`).
-- A module keeps its code permanently. Before assigning a code to a new module, collect the codes already used by story IDs in `{vault}/specs`. If the new module's first three letters are taken, keep its first two letters and replace the third with each following letter of its name, in order, until the code is unused (`Payout` after `Payment` → `PAO`). If every option is taken, ask the user for a code.
-- When a module reaches story `99`, split the module into smaller modules, each with its own code. Never widen `NN` to three digits.
 - Reference contracts only by contract ID.
 
 ## Path

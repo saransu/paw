@@ -18,7 +18,7 @@ Before reading or writing any contract, load [the format](references/format.md).
 ## Hard rules
 
 1. **Never assume.** If a story, acceptance criterion, service owner, or interface detail is missing or ambiguous, stop and ask the user.
-2. **Never invent IDs.** Story and acceptance criterion IDs come from the spec. If the spec lacks them or they do not match the format, stop and ask the user to fix the spec.
+2. **Never invent IDs.** Story and acceptance criterion IDs come from the spec (format: the `paw-spec` skill). If the spec lacks them or they do not match the format, stop and ask the user to fix the spec.
 3. **Status changes need evidence.** Set `approved` only when the user explicitly approves that contract. Set `done` only after its Verification passes.
 4. **Never edit a `done` contract.** Supersede it instead.
 
