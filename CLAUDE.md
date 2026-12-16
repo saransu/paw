@@ -1,6 +1,6 @@
 # paw — Pan's Agentic Workflow
 
-Pan's personal Claude Code workflow for implementing projects: skills, subagents, slash commands, and workflow scripts. Targets Claude Code only; content may reference Claude Code tools (`Agent`, `Skill`, `AskUserQuestion`, `Workflow`) by name.
+A Claude Code workflow for implementing projects: skills, subagents, slash commands, and workflow scripts. Targets Claude Code only; content may reference Claude Code tools (`Agent`, `Skill`, `AskUserQuestion`, `Workflow`) by name.
 
 ## Layout
 
@@ -29,7 +29,7 @@ Each item is symlinked into `~/.claude/`; this repo is the source of truth.
 | `workflows/<name>.js` | `~/.claude/workflows/<name>.js` |
 
 - Install with `make link`. Override the directory with `make link CLAUDE_DIR=/path`. It exits with an error if the directory does not exist.
-- `make link` never overwrites an existing file or a symlink that points outside this repo; it reports each as a conflict and exits non-zero. Report conflicts to Pan; never resolve them by deleting the target.
+- `make link` never overwrites an existing file or a symlink that points outside this repo; it reports each as a conflict and exits non-zero. Report conflicts to the user; never resolve them by deleting the target.
 - `make link` does not remove symlinks for deleted or renamed items. When deleting or renaming an item, remove its old symlink in the same change.
 
 ## Authoring rules
@@ -47,6 +47,7 @@ Skills read project settings from a `## paw` section in the target project's `CL
 ```markdown
 ## paw
 
+- service: api
 - vault: ../project-vault
   - specs:  {vault}/specs    # syncable to Confluence
   - input:  {vault}/input    # files the agent reads
@@ -54,21 +55,21 @@ Skills read project settings from a `## paw` section in the target project's `CL
 - contracts: ../project-vault/contracts
   # one dir per service: {contracts}/{service}/
 - services:
-  - api:      ../api-service
   - web:      ../web-app
   - worker:   ../worker
 ```
 
 | Key | Meaning |
 |---|---|
+| `service` | Name of the service this repo implements. Its contracts live in `{contracts}/{service}/`. Must match the name other repos use for it in their `services`. Omitted in a parent-directory CLAUDE.md. |
 | `vault` | Knowledge vault root for the project. |
 | `vault/specs` | Functional and non-functional specs. Must stay syncable to the project's central knowledge base (e.g. Confluence). The spec-authoring skill owns the exact layout. |
 | `vault/input` | Files supplied as input, e.g. source material for a PRD or inputs for a task. Skills read from here and never modify it. |
 | `vault/output` | Files produced by the agent. |
 | `contracts` | Contracts the agent builds against, with one directory per service: `{contracts}/{service}/`. |
-| `services` | Name → path of every other service the project interacts with. |
+| `services` | Name → path of every other service the project interacts with. Excludes `service`, except in a parent-directory CLAUDE.md, where it lists every repo. |
 
-- Paths are relative to the target project's root.
+- Paths are relative to the directory containing the CLAUDE.md.
 - If a required setting is missing, the skill must stop, ask the user for the value, and then offer to add it to the target project's `## paw` section. Never fall back to a guessed default.
 - Any change to these keys or their meaning must be applied to every skill that reads them in the same change.
 
@@ -81,12 +82,12 @@ Run both checks before reporting a change as done.
    - `name` matches the folder or file name;
    - `description` is within the length limit;
    - every relative link to `references/`, `scripts/`, or `assets/` resolves to an existing file.
-2. **Manual trial:** Pan runs these in a real project. For each new or changed item, give Pan:
+2. **Manual trial:** the user runs these in a real project. For each new or changed item, give the user:
    - one natural prompt that should trigger it, without naming the item;
    - one nearby prompt that should not trigger it;
    - the observable behaviors to confirm on a full run (e.g. "stops and asks before choosing X").
 
 ## Git
 
-- **Never commit, push, or create branches.** Pan commits manually.
+- **Never commit, push, or create branches.** The user commits manually.
 - When a change is ready, propose a Conventional Commits message with the item name as scope, e.g. `feat(implement-task): add contract step`.
