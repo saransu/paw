@@ -40,6 +40,26 @@ Each item is symlinked into `~/.claude/`; this repo is the source of truth.
 - Write instructions as imperatives. State hard rules once, near the top.
 - Skills never assume. When input is ambiguous or a decision belongs to the user, the skill must stop and ask.
 
+## Scope
+
+Every item has one job. Decide which kind a new item is before writing it.
+
+| | Skill | Command | Agent |
+|---|---|---|---|
+| Answers | What a thing is; how to produce or check it | When to do it, in what order | Who does an isolated step |
+| Owns | One artifact or one set of conventions: format, IDs, rules, templates, validator, procedure | One user-facing workflow: input, step order, approval gates | One role with its own context, tools, and model |
+| Started by | Claude when its description matches, or a command or agent | The user, as `/name` | A command |
+| Naming | `paw-<noun>` | `paw<verb>` | `paw-<role>` |
+
+- **Each fact is defined once.** A format, rule, or convention lives in exactly one skill; everything else points to it by name.
+- **The producer owns the ID.** The skill for the artifact that creates an ID defines its format.
+- **References point one way.** Commands → agents and skills; agents → skills; skills → other skills. A skill never names a command or agent.
+- **Commands stay thin.** A command orders steps and owns approval gates. If it explains a format or rule, move that text to a skill.
+- **Agents only when needed:** independent judgment (a reviewer that did not write the work), parallel work, or heavy reading whose details the caller does not need.
+- **Agents cannot ask the user.** An agent returns its questions to the calling command, which asks with the `paw-grill` skill.
+- **Read-only agents must not write.** State it as a top-level rule that overrides every other instruction; if the agent needs Bash, name the only commands it may run.
+- **Agents pin their model** in frontmatter, sized to the role.
+
 ## Target-project settings
 
 Skills read project settings from a `## paw` section in the target project's `CLAUDE.md`:
