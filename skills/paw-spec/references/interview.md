@@ -1,6 +1,6 @@
 # Interview checklist
 
-Ask until every item is answered or recorded under Open questions. Ask with `AskUserQuestion`, at most 4 questions per call; offer concrete options drawn from the input and existing specs.
+What to ask when writing a story. The `paw-grill` skill defines how to ask: rounds, the decision log, and deferral. Offer concrete options drawn from the input and existing specs. Deferred items go under Open questions.
 
 ## Story
 

@@ -18,7 +18,7 @@ Before reading or writing any spec, load [the format](references/format.md). It 
 
 ## Hard rules
 
-1. **Never assume.** Every requirement comes from the user or an input document. If something is missing or ambiguous, ask; if the user defers it, record it under Open questions. Record every source under Sources.
+1. **Never assume.** Every requirement comes from the user or an input document. Resolve everything missing, ambiguous, or conflicting with the `paw-grill` skill; record items the user defers under Open questions. Record every source under Sources.
 2. **Every story has a user story and at least one acceptance criterion** in Given/When/Then format.
 3. **IDs are permanent.** Never renumber or reuse a module code, story ID, or AC ID.
 4. **Approve only on the user's word.** Set `approved` only when the user explicitly approves that story, Open questions is `None.`, and the validator passes.
@@ -33,7 +33,7 @@ Read `vault` from the `## paw` section of the current project's CLAUDE.md; specs
 1. Gather input: the user's request, any files the user names in `{vault}/input`, and the existing module pages and stories the request touches. Read `{vault}/input` only; never modify it.
 2. Determine the module. For an existing module, use its code. For a new module, derive the code by the module-code rules, then confirm the module name and code with the user.
 3. Split the request into stories: one actor goal per story. Confirm the story list with the user.
-4. For each story, interview the user with [the checklist](references/interview.md) until every item is answered or recorded under Open questions. Propose ACs in Given/When/Then form; the user confirms or corrects each. Record the input file and location, or `User, {date}`, for each answer under Sources.
+4. For each story, interview the user with the `paw-grill` skill, using [the checklist](references/interview.md) as the item list, until every item is resolved or deferred. Propose ACs in Given/When/Then form; the user confirms or corrects each. Record the input file and location, or `User, {date}`, for each answer under Sources.
 5. Show each draft: story files from [the story template](assets/story.md), and for a new module its page from [the module template](assets/module.md). Write after the user approves, with `status: draft`.
 6. Validate (below) and report: files written, open questions remaining.
 
