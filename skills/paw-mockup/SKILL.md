@@ -34,7 +34,7 @@ Otherwise, do not mock up.
 
 ## Settings
 
-Read `vault` and `services` from `## paw` in the project's CLAUDE.md. Screen pages live in `{vault}/design`; follow the `paw-system-design` skill for their format. If a needed key is missing, stop, ask the user for the value, and offer to add it to `## paw`.
+Resolve paths with the `paw-workspace` skill. This skill needs `vault` (for `{vault}/design` and `{vault}/specs`) and `services`. Screen pages follow the `paw-system-design` skill.
 
 ## Steps
 

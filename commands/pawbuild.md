@@ -18,7 +18,7 @@ Implement the contracts in `$ARGUMENTS` until each is `done`.
 
 ## 1. Resolve the contracts
 
-1. Read `## paw` from the project's CLAUDE.md. If a needed key is missing, ask for it and offer to add it.
+1. Resolve paths with the `paw-workspace` skill. In parent mode, the parent's `## paw` applies to every repo.
 2. Resolve `$ARGUMENTS`: story IDs expand to all their contracts in every service. If empty, list `approved` contracts that are not `done` and ask which to build.
 3. Run the `paw-build` readiness check on each contract. A `depends_on` contract that is in this run counts as ready-later. If any check fails, stop and list what is missing; planning is finished with `/pawplan` first.
 
@@ -36,14 +36,14 @@ Show the plan and confirm it with the user:
 
 ## 3. Implement a wave
 
-1. Spawn one `paw-implementer` per contract in the wave, in a single message, with the chosen model: contract ID, contracts directory, and repo path (from `services`, or the current repo for `service`). Contracts for the same repo go in separate, sequential spawns.
+1. Spawn one `paw-implementer` per contract in the wave, in a single message, with the chosen model: contract ID and the absolute contracts, specs, and design directories and repo path, resolved per `paw-workspace`. Contracts for the same repo go in separate, sequential spawns.
 2. For each report:
    - **Questions:** ask the user, then send the answers to the same implementer and let it continue.
    - **Blockers:** readiness or drift stops that contract. Report it to the user; drift is fixed in the spec, design, or contract with its owning skill before the contract is resumed.
 
 ## 4. Review
 
-1. For each implemented contract, spawn `paw-code-reviewer` with the contract ID, contracts directory, repo path, and changed files.
+1. For each implemented contract, spawn `paw-code-reviewer` with the contract ID, the same absolute paths, and the changed files.
 2. Send blocking findings back to the same implementer to fix, then review again. After 3 rounds with blocking findings left, stop and ask the user how to proceed.
 3. Show suggestions to the user; send only the approved ones to the implementer.
 4. Ask the user the reviewer's questions.

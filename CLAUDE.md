@@ -62,38 +62,10 @@ Every item has one job. Decide which kind a new item is before writing it.
 
 ## Target-project settings
 
-Skills read project settings from a `## paw` section in the target project's `CLAUDE.md`:
+Target projects configure paw in a `## paw` section of their CLAUDE.md. The `paw-workspace` skill owns its keys, how the active block is found, repo vs parent-directory mode, and how paths reach subagents. Skills, commands, and agents never restate them.
 
-```markdown
-## paw
-
-- service: api
-- vault: ../project-vault
-  - specs:  {vault}/specs    # syncable to Confluence
-  - input:  {vault}/input    # files the agent reads
-  - output: {vault}/output   # files the agent produces
-  - design: {vault}/design   # screens, API spec, events, data model; syncable
-- contracts: ../project-vault/contracts
-  # one dir per service: {contracts}/{service}/
-- services:
-  - web:      ../web-app
-  - worker:   ../worker
-```
-
-| Key | Meaning |
-|---|---|
-| `service` | Name of the service this repo implements. Its contracts live in `{contracts}/{service}/`. Must match the name other repos use for it in their `services`. Omitted in a parent-directory CLAUDE.md. |
-| `vault` | Knowledge vault root for the project. |
-| `vault/specs` | Functional and non-functional specs, one directory per module. Must stay syncable to the project's central knowledge base (e.g. Confluence). Format, layout, and IDs: the `paw-spec` skill. |
-| `vault/input` | Files supplied as input, e.g. source material for a PRD or inputs for a task. Skills read from here and never modify it. |
-| `vault/output` | Files produced by the agent. |
-| `vault/design` | Current-state screens, API spec, events, and data model, one directory per module, plus project-wide conventions. Must stay syncable alongside specs. Format: the `paw-system-design` skill. |
-| `contracts` | Atomic units of work the agent builds against, with one directory per service: `{contracts}/{service}/`. Format and rules: the `paw-contract` skill. |
-| `services` | Name → path of every other service the project interacts with. Excludes `service`, except in a parent-directory CLAUDE.md, where it lists every repo. |
-
-- Paths are relative to the directory containing the CLAUDE.md.
-- If a required setting is missing, the skill must stop, ask the user for the value, and then offer to add it to the target project's `## paw` section. Never fall back to a guessed default.
-- Any change to these keys or their meaning must be applied to every skill that reads them in the same change.
+- Any skill, command, or agent that needs a paw path must resolve it with the `paw-workspace` skill; agents receive absolute paths from their caller instead.
+- Any change to the keys or their meaning is made in `paw-workspace` and applied to every item that uses them in the same change.
 - Any skill, command, or agent that reads or writes specs must load the `paw-spec` skill.
 - Any skill, command, or agent that reads or writes `{vault}/design` must load the `paw-system-design` skill.
 - Any skill, command, or agent that reads or writes contracts must load the `paw-contract` skill.

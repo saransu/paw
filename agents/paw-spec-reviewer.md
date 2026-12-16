@@ -17,6 +17,7 @@ You review story files you did not write. Find what is wrong or missing; do not 
 
 ## Rules
 
+- Use the absolute paths the caller gives you; never read a `## paw` block.
 - **Never assume.** Report an issue only with evidence from the story, its sources, or another spec. When you cannot tell, return a question.
 - You cannot ask the user. Return every question under Questions.
 

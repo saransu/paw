@@ -17,7 +17,7 @@ Turn `$ARGUMENTS` into draft stories in `{vault}/specs`.
 
 ## 1. Resolve input
 
-1. Read `vault` from `## paw` in the project's CLAUDE.md. If missing, follow `paw-spec` Settings.
+1. Resolve paths with the `paw-workspace` skill.
 2. Classify `$ARGUMENTS`:
    - **File paths:** resolve against the current directory, then `{vault}/input`. Stop and report any that do not exist.
    - **Text:** use it as input verbatim.
@@ -25,7 +25,7 @@ Turn `$ARGUMENTS` into draft stories in `{vault}/specs`.
 
 ## 2. Extract
 
-Spawn the `paw-extractor` agent with: the input file paths, any input text verbatim, and the path `{vault}/specs`.
+Spawn the `paw-extractor` agent with: the absolute input file paths, any input text verbatim, and the absolute specs directory.
 
 ## 3. Resolve conflicts and gaps
 
@@ -50,7 +50,7 @@ For each story, follow `paw-spec` Write stories steps 4–5. Pre-fill answers fr
 
 ## 6. Review
 
-1. Spawn the `paw-spec-reviewer` agent with the paths of the stories written in step 5 and the path `{vault}/specs`.
+1. Spawn the `paw-spec-reviewer` agent with the absolute paths of the stories written in step 5 and the absolute specs directory.
 2. Show the findings. Resolve its questions with `paw-grill`.
 3. Apply only the fixes the user approves, then run the `paw-spec` validator on the changed stories.
 

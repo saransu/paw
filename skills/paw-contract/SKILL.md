@@ -24,7 +24,7 @@ Before reading or writing any contract, load [the format](references/format.md).
 
 ## Settings
 
-Read the `## paw` section of the current project's CLAUDE.md: `service`, `contracts`, `services`, and `vault` (for `{vault}/specs` and `{vault}/design`). If a needed key is missing, stop, ask the user for the value, and offer to add it to `## paw`.
+Resolve paths with the `paw-workspace` skill. This skill needs `contracts`, `services`, `service` (repo mode), and `vault` (for `{vault}/specs` and `{vault}/design`).
 
 ## Write contracts
 

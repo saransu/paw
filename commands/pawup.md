@@ -49,7 +49,7 @@ Resolve these with `paw-grill`. Items the user defers are listed under open item
 - Project purpose and the domain terms an agent must know.
 - Guardrails: things an agent must never do in this project.
 - Facts discovery left uncertain or contradictory.
-- `## paw` values: `service` (this repo's service name), `vault`, `contracts`, and `services` (name and path of every other service). Always ask, even when a candidate exists; offer candidates as options. In parent mode, ask for each repo's `service` name once and reuse it as that repo's name in every other `services` list.
+- `## paw` values, as defined by the `paw-workspace` skill: `service` (this repo's service name), `vault`, `contracts`, and `services` (name and path of every other service). Always ask, even when a candidate exists; offer candidates as options. In parent mode, ask for each repo's `service` name once and reuse it as that repo's name in every other `services` list.
 - In parent mode: what each repo is responsible for and how the repos interact (APIs, events, shared databases).
 
 ## 4. Draft CLAUDE.md
@@ -80,22 +80,13 @@ Resolve these with `paw-grill`. Items the user defers are listed under open item
 
 ## paw
 
-- service: <this repo's service name>
-- vault: <path>
-  - specs:  {vault}/specs    # syncable to Confluence
-  - input:  {vault}/input    # files the agent reads
-  - output: {vault}/output   # files the agent produces
-  - design: {vault}/design   # screens, API spec, events, data model; syncable
-- contracts: <path>
-  # one dir per service: {contracts}/{service}/
-- services:
-  - <name>: <path>
+<The block defined by the `paw-workspace` skill, in repo mode.>
 ```
 
 **Parent mode** — one CLAUDE.md per in-scope repo (as above), plus one at the parent:
 
-- `# <System name>`, purpose, a table of repos (name, path, responsibility), how the repos interact, and the shared `## paw` block. The parent block omits `service` and lists every in-scope repo under `services`.
-- Paths in each `## paw` block are relative to the directory containing that CLAUDE.md. The parent and every repo must resolve to the same vault and contracts directories.
+- `# <System name>`, purpose, a table of repos (name, path, responsibility), how the repos interact, and the shared `## paw` block. The parent block is the `paw-workspace` block in parent mode: no `service`, every in-scope repo under `services`.
+- Paths in each `## paw` block are relative to the directory containing that CLAUDE.md. The parent and every repo must resolve to the same vault and contracts directories (the `paw-workspace` skill).
 
 Omit any section you have no verified content for. Keep every line specific to this project; leave out generic advice.
 

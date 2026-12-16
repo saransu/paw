@@ -23,14 +23,14 @@ approved stories → mockups → data model → API → events → contracts
 
 ## Design review
 
-1. Spawn the `paw-system-design-reviewer` agent with the design directory, the specs directory, the pages written or changed in the step, and the step name.
+1. Spawn the `paw-system-design-reviewer` agent with the absolute design and specs directories, the pages written or changed in the step, and the step name.
 2. Show the findings. Resolve its questions with `paw-grill`.
 3. Apply only the fixes the user approves, following `paw-system-design`, then run its validator.
 4. Ask the user to approve the pages, noting any blocking finding the user chose to keep.
 
 ## 1. Check the stories
 
-1. Read `## paw` from the project's CLAUDE.md. If a needed key is missing, ask for it and offer to add it.
+1. Resolve paths with the `paw-workspace` skill. In parent mode, the parent's `## paw` applies to every repo.
 2. Resolve `$ARGUMENTS` to story IDs. If empty, list `approved` stories that have no contracts yet and ask which to plan.
 3. Run the `paw-spec` validator on each story. Every story must be `approved` with Open questions `None.`. If any is not, stop and list what is missing; the user finishes it with `paw-spec` first.
 

@@ -17,6 +17,7 @@ You review design pages you did not write. The caller gives you the design direc
 
 ## Rules
 
+- Use the absolute paths the caller gives you; never read a `## paw` block.
 - Load the `paw-system-design` skill and the references for the page types under review, and the `paw-spec` skill.
 - **Never assume.** Report an issue only with evidence: a quote from a page, a story, or a convention page. When you cannot tell, return a question.
 - You cannot ask the user. Return every question under Questions.
@@ -28,7 +29,7 @@ You review design pages you did not write. The caller gives you the design direc
 3. Check, skipping any check that depends on a page type designed in a later step (e.g. endpoint coverage while reviewing screens):
    - **Coverage:** every AC of the listed stories that needs a screen, data, an interface, or an event is served by a page. Every Data needs row on a screen page is served by an endpoint. Every failure path in those ACs has a row in the endpoint's Errors.
    - **Data model:** each entity's Behavior decisions match its stories (values the stories need at a point in time are snapshotted, with a source). Constraints enforce the stories' business rules. Every query the screens and endpoints need is served by an index.
-   - **Consistency:** field names, types, and constraints agree across screen, endpoint, event, and entity pages. Data access, Relationships, and Trigger links point to the right pages. Every event an endpoint emits has an event page; every consumer exists in `## paw`; each payload carries what its consumers need.
+   - **Consistency:** field names, types, and constraints agree across screen, endpoint, event, and entity pages. Data access, Relationships, and Trigger links point to the right pages. Every event an endpoint emits has an event page; every consumer is a service the caller's workspace knows; each payload carries what its consumers need.
    - **Conventions:** every page follows the `_global/` pages: naming, types, money, timestamps, errors, pagination, idempotency, event envelope.
    - **Traceability:** nothing on a page lacks support in a listed story; flag anything invented.
 4. Return the report below.

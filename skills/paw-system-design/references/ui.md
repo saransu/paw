@@ -63,7 +63,7 @@ None.
 
 | Frontmatter | Rule |
 |---|---|
-| `service` | Frontend service that owns the screen, as named in `## paw`. |
+| `service` | Frontend service that owns the screen, as named in the workspace's settings (the `paw-workspace` skill). |
 | `mockup` | URL of the approved mockup artifact. |
 
 **Rules:**

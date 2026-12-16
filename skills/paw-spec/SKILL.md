@@ -26,7 +26,7 @@ Before reading or writing any spec, load [the format](references/format.md). It 
 
 ## Settings
 
-Read `vault` from the `## paw` section of the current project's CLAUDE.md; specs live in `{vault}/specs`. If it is missing, stop, ask the user for the value, and offer to add it to `## paw`.
+Resolve paths with the `paw-workspace` skill. This skill needs `vault` (for `{vault}/specs`) and `contracts` (if set).
 
 ## Write stories
 
@@ -41,7 +41,7 @@ Read `vault` from the `## paw` section of the current project's CLAUDE.md; specs
 
 1. Show the change as a diff. Apply it only after the user approves.
 2. Keep IDs stable. A new AC gets the next unused number. A removed AC keeps its heading with ` (Removed)` and a `Removed: {reason}.` line.
-3. Search `{contracts}` (from `## paw`, if set) for contracts that reference the changed or removed AC IDs, and list them in the report so they can be superseded.
+3. Search `{contracts}` (if set) for contracts that reference the changed or removed AC IDs, and list them in the report so they can be superseded.
 
 ## Validate specs
 

@@ -20,7 +20,7 @@ Story and acceptance criterion IDs are defined by the `paw-spec` skill (e.g. sto
 
 `{contracts}/{service}/{storyID}-{acID}-{slug}.md`
 
-- `{service}`: the service that implements the task, as named in `## paw`.
+- `{service}`: the service that implements the task, as named in the workspace's settings (the `paw-workspace` skill).
 - `{acID}`: the acceptance criterion the contract delivers. If it delivers several from the same story, use the lowest and list all in `acceptance_criteria`. A contract never spans stories.
 - `{slug}`: kebab-case summary (`a-z`, `0-9`, `-`). Contracts for the same AC in the same service are distinguished by slug only; order them with `depends_on`.
 

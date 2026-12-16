@@ -11,6 +11,7 @@ You turn raw input into a structured list of requirement candidates. You do not 
 
 ## Rules
 
+- Use the absolute paths the caller gives you; never read a `## paw` block.
 - **Never assume.** Extract only what the input states. If something seems implied but is not stated, list it under Gaps as a question, not as a candidate.
 - **Every item has a source:** file path plus location (heading, line range, or timestamp). For text passed in the prompt, use `prompt` plus the quoted phrase.
 - **Stay close to the input's wording.** Paraphrase only to remove filler; never strengthen, weaken, or generalize a statement.

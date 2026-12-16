@@ -38,7 +38,7 @@ Before reading or writing any design page, load [the layout](references/layout.m
 
 ## Settings
 
-Read `## paw` from the current project's CLAUDE.md: `vault` (design pages in `{vault}/design`, stories in `{vault}/specs`), `service`, and `services` (for `service` fields). If a needed key is missing, stop, ask the user for the value, and offer to add it to `## paw`.
+Resolve paths with the `paw-workspace` skill. This skill needs `vault` (design pages in `{vault}/design`, stories in `{vault}/specs`), `contracts` (if set), and `services`.
 
 ## Set up conventions
 
@@ -83,7 +83,7 @@ Run when a `_global/` page the work needs is missing or not `approved`, before a
 ## Change an approved page
 
 1. Show the change as a diff. Apply it only after the user approves.
-2. Search `{contracts}` (from `## paw`, if set) for contracts that reference the page, and list them in the report.
+2. Search `{contracts}` (if set) for contracts that reference the page, and list them in the report.
 
 ## Record a done contract
 
@@ -107,5 +107,5 @@ When a contract that implements design pages becomes `done`:
    - Every query in an entity's business interview is served by an index or noted as not needing one.
    - Data access, Relationships, and Trigger links point to the right pages.
    - Every Data needs row on a screen page is served by an endpoint page.
-   - Every event an endpoint's Behavior emits has an event page, and every consumer listed on an event page exists in `## paw`.
+   - Every event an endpoint's Behavior emits has an event page, and every consumer listed on an event page is a known service (the `paw-workspace` skill).
 3. Report each error with its page path. Propose fixes; apply only those the user approves.

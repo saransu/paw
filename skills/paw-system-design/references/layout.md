@@ -53,7 +53,7 @@ The design tree holds the current-state UI, API spec, events, and data model. It
 
 - Title `# {MOD} — {Module name}`.
 - `## Overview`: what the module's design covers, linking to its specs module.
-- `## Services`: each service that owns endpoints or entities in this module, as named in `## paw`.
+- `## Services`: each service that owns endpoints or entities in this module, as named in the workspace's settings (the `paw-workspace` skill).
 
 ## Frontmatter
 
@@ -63,7 +63,7 @@ Every page except `README.md` files has frontmatter:
 |---|---|---|
 | `title` | all | Matches the page's `#` heading. |
 | `status` | all | `draft` or `approved`. |
-| `service` | screen, endpoint, entity, event | Owning service (producer, for events), as named in `## paw`. |
+| `service` | screen, endpoint, entity, event | Owning service (producer, for events), as named in the workspace's settings (the `paw-workspace` skill). |
 | `stories` | screen, endpoint, entity, event | Inline list of story IDs that require this page, e.g. `[ORD-01, ORD-03]`. |
 
 Screen, endpoint, and entity pages add their own fields; see [ui.md](ui.md), [api.md](api.md), and [data-model.md](data-model.md).
