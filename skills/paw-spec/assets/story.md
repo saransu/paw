@@ -38,3 +38,7 @@ None.
 ## Open questions
 
 None.
+
+## Sources
+
+- {input file — location, or User, YYYY-MM-DD}

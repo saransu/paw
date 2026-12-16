@@ -17,7 +17,7 @@ shift
 
 errors=0
 checked=0
-SECTIONS="User story|Acceptance criteria|Business rules|Out of scope|Dependencies|Non-functional requirements|Open questions"
+SECTIONS="User story|Acceptance criteria|Business rules|Out of scope|Dependencies|Non-functional requirements|Open questions|Sources"
 
 err() {
   printf 'ERROR %s: %s\n' "${1#"$SPECS"/}" "$2"
@@ -160,6 +160,8 @@ check_story() {
     { print cur ": lines must start with - **Given**, **When**, **Then**, or **And**: " $0 }
     END { finish(); if (!active) print "must have at least one acceptance criterion" }
   ' "$file")
+
+  [ "$(section_body "$file" "Sources")" != "None." ] || err "$file" "Sources must list at least one source"
 
   # Approval requires no open questions.
   if [ "$status" = approved ] && [ "$(section_body "$file" "Open questions")" != "None." ]; then

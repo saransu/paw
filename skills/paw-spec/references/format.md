@@ -94,6 +94,11 @@ Removed: stock is now checked in ORD-03.
 ## Open questions
 
 None.
+
+## Sources
+
+- `{vault}/input/kickoff-notes.md` — "Checkout" section
+- User, 2026-12-16
 ```
 
 | Field | Rule |
@@ -114,6 +119,7 @@ None.
 | `## Dependencies` | Story IDs, modules, or external systems this story relies on. |
 | `## Non-functional requirements` | IDs of the global and module NFRs that apply. |
 | `## Open questions` | Unresolved items, one per bullet. Must be `None.` before approval. |
+| `## Sources` | Where the requirements came from, one per bullet: an input file with its location (heading, line range, or timestamp), or `User, YYYY-MM-DD` for answers given in conversation. Never `None.` |
 
 ## Acceptance criteria
 
