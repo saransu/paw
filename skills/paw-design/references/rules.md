@@ -22,7 +22,7 @@ Every rule applies through theme tokens: use the token that satisfies the rule, 
 - **Elevation:** an elevated surface (card, popover, modal, menu) has a lighter background than the surface beneath it, in light and dark themes alike.
 - **Semantic colors carry meaning only.** Success, warning, error, and info colors mark status; never use them decoratively.
 - **Contrast (WCAG AA):** text at least 4.5:1 against its background; large text (≥ 24px, or ≥ 18.66px bold) and UI components such as borders, icons, and focus rings at least 3:1.
-- Never convey information by color alone; pair it with text, an icon, or shape.
+- Never convey information by color alone; pair it with text, an icon, or shape. Exception: where space is too limited for a text or icon pair (e.g. a dense table cell or a small status dot), color alone is acceptable if the meaning is available on hover, focus, or in a nearby legend.
 
 ## Interaction
 

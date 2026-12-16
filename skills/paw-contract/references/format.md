@@ -74,6 +74,6 @@ Sections `## Goal`, `## Implementation`, and `## Verification` are required. `##
 3. **Interfaces are defined once.** API endpoints, events, and entities are defined on their design pages; other interfaces in the provider's contract. Consumer contracts reference them and list the provider's contract in `depends_on`; they never copy the interface.
 4. **Status flow:** `draft` → `approved` → `done`.
    - `approved`: set only on the user's explicit approval of that contract.
-   - `done`: set only after the contract's Verification passes.
-   - Implement only `approved` contracts whose `depends_on` are all `done`.
+   - `done`: set only when the `paw-build` definition of done holds and the user confirms.
+   - Readiness for implementation is defined by the `paw-build` skill.
 5. **`done` is immutable.** To change what a done contract delivered, write a new contract that lists it in `supersedes`. The superseded contract stays unchanged.
