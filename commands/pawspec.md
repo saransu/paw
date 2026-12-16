@@ -11,9 +11,9 @@ Turn `$ARGUMENTS` into draft stories in `{vault}/specs`.
 ## Rules
 
 - Load the `paw-spec` skill first and follow it for every spec decision: format, IDs, interview, status.
-- **Never assume.** Ask the user about every conflict, gap, and undecided mapping. Ask with `AskUserQuestion`, at most 4 questions per call.
+- **Never assume.** Resolve every conflict, gap, and undecided mapping with the `paw-grill` skill.
 - Never set `approved`. Never modify `{vault}/input`. Never commit.
-- Agents cannot ask the user. Relay their questions; never answer them yourself.
+- Agents cannot ask the user. Resolve their questions with `paw-grill`; never answer them yourself.
 
 ## 1. Resolve input
 
@@ -29,9 +29,11 @@ Spawn the `paw-extractor` agent with: the input file paths, any input text verba
 
 ## 3. Resolve conflicts and gaps
 
-1. Ask the user to resolve every Conflict. A conflict cannot be deferred.
-2. Ask about every Gap. The user may answer or defer it; deferred gaps become Open questions in the affected story.
-3. Show Not requirements and ask whether any of them is a requirement after all.
+Resolve these with `paw-grill`, using the extractor's IDs:
+
+1. Every Conflict. A conflict cannot be deferred.
+2. Every Gap. The user may answer or defer it; deferred gaps become Open questions in the affected story.
+3. Every Not requirements item: is any of them a requirement after all?
 
 ## 4. Map to stories
 
@@ -49,7 +51,7 @@ For each story, follow `paw-spec` Write stories steps 4–5. Pre-fill answers fr
 ## 6. Review
 
 1. Spawn the `paw-spec-reviewer` agent with the paths of the stories written in step 5 and the path `{vault}/specs`.
-2. Show the findings. Ask the user its questions.
+2. Show the findings. Resolve its questions with `paw-grill`.
 3. Apply only the fixes the user approves, then run the `paw-spec` validator on the changed stories.
 
 ## 7. Report

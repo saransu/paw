@@ -1,6 +1,6 @@
 ---
 name: pawplan
-description: Plan approved stories for implementation — mockups for UI-heavy screens, data model, API, and events in {vault}/design, then contracts per service — with a user approval gate after every step.
+description: Plan approved stories for implementation — mockups for UI-heavy screens, data model, API, and events in {vault}/design, each reviewed by the paw-system-design-reviewer agent, then contracts per service — with a user approval gate after every step.
 argument-hint: "[story IDs]"
 ---
 
@@ -16,9 +16,17 @@ approved stories → mockups → data model → API → events → contracts
 
 - Each step follows the skill that owns it; this command only orders the steps and holds the gates.
 - **Gate after every step.** Do not start a step until every page or contract from the previous step is `approved` by the user.
+- **Review before every design gate.** In steps 4–7, run the design review below on the step's pages before asking the user to approve them.
 - **Never assume.** Resolve every undecided point with the `paw-grill` skill.
 - **Resume, don't redo.** Skip work whose pages or contracts already exist and are `approved`. Show existing `draft` pages and ask the user to approve or revise them.
 - Never commit.
+
+## Design review
+
+1. Spawn the `paw-system-design-reviewer` agent with the design directory, the specs directory, the pages written or changed in the step, and the step name.
+2. Show the findings. Resolve its questions with `paw-grill`.
+3. Apply only the fixes the user approves, following `paw-system-design`, then run its validator.
+4. Ask the user to approve the pages, noting any blocking finding the user chose to keep.
 
 ## 1. Check the stories
 
@@ -44,19 +52,19 @@ For each needed `_global/` page that is missing or not `approved`, follow `paw-s
 
 ## 4. Mockups
 
-For each screen in scope, follow `paw-mockup`. Gate: every screen page `approved`.
+For each screen in scope, follow `paw-mockup`. Design review. Gate: every screen page `approved`.
 
 ## 5. Data model
 
-Follow `paw-system-design` Design the data model, using the screen pages' Data needs as input. Gate: every entity page and module ERD `approved`.
+Follow `paw-system-design` Design the data model, using the screen pages' Data needs as input. Design review. Gate: every entity page and module ERD `approved`.
 
 ## 6. API
 
-Follow `paw-system-design` Design the API. Every Data needs row of the approved screen pages must be served. Gate: every endpoint page `approved`.
+Follow `paw-system-design` Design the API. Every Data needs row of the approved screen pages must be served. Design review. Gate: every endpoint page `approved`.
 
 ## 7. Events
 
-Follow `paw-system-design` Design events. Gate: every event page `approved`.
+Follow `paw-system-design` Design events. Design review. Gate: every event page `approved`.
 
 ## 8. Contracts
 

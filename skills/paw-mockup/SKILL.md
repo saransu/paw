@@ -51,5 +51,5 @@ Read `vault` and `services` from `## paw` in the project's CLAUDE.md. Screen pag
    - Note anything the static page cannot reproduce exactly (e.g. a font not available from Google Fonts, replaced by a named fallback).
 6. **Let the user choose.** Ask which option to take forward, or which parts to combine.
 7. **Refine until approved.** Apply the user's feedback to the chosen option and republish to the same Artifact URL. Repeat until the user approves.
-8. **Record it.** Draft the screen page per `paw-system-design`: the UX decisions, the mockup URL, chosen option and why, rejected options and why, components (reused or new, with source), tokens added, and data needs per AC. Show it; write it with `status: approved` after the user approves, then run the `paw-system-design` validator.
+8. **Record it.** Draft the screen page per `paw-system-design`: the UX decisions, the mockup URL, chosen option and why, rejected options and why, components (reused or new, with source), tokens added, and data needs per AC. Show it; write it with `status: draft` after the user approves its content, then run the `paw-system-design` validator. Set `approved` only on the user's explicit approval of the page.
 9. **Report:** the screen page path, new components, new tokens, and the data needs that API design must serve.

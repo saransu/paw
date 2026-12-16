@@ -10,11 +10,11 @@ Set up the workspace at `$ARGUMENTS` (default: the current directory) so agents 
 
 ## Rules
 
-- **Never assume.** Record only facts verified from files. Anything you cannot verify, ask the user. Never write a guessed value, including `## paw` paths.
+- **Never assume.** Record only facts verified from files. Resolve anything you cannot verify with the `paw-grill` skill. Never write a guessed value, including `## paw` paths.
 - **Approve before writing.** Show every CLAUDE.md draft or diff and every directory to create; write only after the user approves.
 - Write only CLAUDE.md files and approved directories. Never modify `.gitignore`, source code, or other config.
 - Never commit.
-- Ask with `AskUserQuestion`, at most 4 questions per call. Offer detected candidates as options (e.g. an existing `docs/` or `vault/` directory).
+- Ask every question through `paw-grill`. Offer detected candidates as options (e.g. an existing `docs/` or `vault/` directory).
 
 ## 1. Resolve the target and mode
 
@@ -42,9 +42,9 @@ For each repo in scope, read the files that exist and record:
 
 A command is verified only if it is defined in a file you read. Do not run build or test commands.
 
-## 3. Ask for what is not derivable
+## 3. Resolve what is not derivable
 
-Ask the user for:
+Resolve these with `paw-grill`. Items the user defers are listed under open items in the report:
 
 - Project purpose and the domain terms an agent must know.
 - Guardrails: things an agent must never do in this project.
