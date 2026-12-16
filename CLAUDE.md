@@ -1,0 +1,89 @@
+# paw — Pan's Agentic Workflow
+
+Pan's personal Claude Code workflow for implementing projects: skills, subagents, slash commands, and workflow scripts. Targets Claude Code only; content may reference Claude Code tools (`Agent`, `Skill`, `AskUserQuestion`, `Workflow`) by name.
+
+## Layout
+
+```
+skills/<name>/SKILL.md          # one skill per folder
+skills/<name>/references/*.md   # detail loaded on demand
+skills/<name>/scripts/          # optional executables the skill runs
+skills/<name>/assets/           # optional templates/files the skill copies
+agents/<name>.md                # subagent definitions
+commands/<name>.md              # slash commands
+workflows/<name>.js             # Workflow scripts
+scripts/lint.sh                 # repo validation
+```
+
+## Installation
+
+Each item is symlinked into `~/.claude/`; this repo is the source of truth.
+
+| Source | Symlink target |
+|---|---|
+| `skills/<name>/` | `~/.claude/skills/<name>` |
+| `agents/<name>.md` | `~/.claude/agents/<name>.md` |
+| `commands/<name>.md` | `~/.claude/commands/<name>.md` |
+| `workflows/<name>.js` | `~/.claude/workflows/<name>.js` |
+
+- Before creating a symlink, check the target path. Never overwrite an existing file or a symlink that points outside this repo; report it and ask.
+- When adding, renaming, or deleting an item, create, update, or remove its symlink in the same change.
+
+## Authoring rules
+
+- Folder or file name must equal the `name:` in frontmatter. Use kebab-case.
+- `description` is the only text Claude sees when deciding to activate an item. State what it does and when to use it, and include the trigger phrases a user would actually say.
+- Keep `SKILL.md` to the workflow and its rules. Move detail, examples, and templates into `references/`, and link each reference from `SKILL.md` with the condition for loading it.
+- Write instructions as imperatives. State hard rules once, near the top.
+- Skills never assume. When input is ambiguous or a decision belongs to the user, the skill must stop and ask.
+
+## Target-project settings
+
+Skills read project settings from a `## paw` section in the target project's `CLAUDE.md`:
+
+```markdown
+## paw
+
+- vault: ../project-vault
+  - specs:  {vault}/specs    # syncable to Confluence
+  - input:  {vault}/input    # files the agent reads
+  - output: {vault}/output   # files the agent produces
+- contracts: ../project-vault/contracts
+  # one dir per service: {contracts}/{service}/
+- services:
+  - api:      ../api-service
+  - web:      ../web-app
+  - worker:   ../worker
+```
+
+| Key | Meaning |
+|---|---|
+| `vault` | Knowledge vault root for the project. |
+| `vault/specs` | Functional and non-functional specs. Must stay syncable to the project's central knowledge base (e.g. Confluence). The spec-authoring skill owns the exact layout. |
+| `vault/input` | Files supplied as input, e.g. source material for a PRD or inputs for a task. Skills read from here and never modify it. |
+| `vault/output` | Files produced by the agent. |
+| `contracts` | Contracts the agent builds against, with one directory per service: `{contracts}/{service}/`. |
+| `services` | Name → path of every other service the project interacts with. |
+
+- Paths are relative to the target project's root.
+- If a required setting is missing, the skill must stop, ask the user for the value, and then offer to add it to the target project's `## paw` section. Never fall back to a guessed default.
+- Any change to these keys or their meaning must be applied to every skill that reads them in the same change.
+
+## Verification
+
+Run both checks before reporting a change as done.
+
+1. **Lint:** `scripts/lint.sh` must pass. It checks that:
+   - each `SKILL.md`, agent, and command has frontmatter with non-empty `name` and `description`;
+   - `name` matches the folder or file name;
+   - `description` is within the length limit;
+   - every relative link to `references/`, `scripts/`, or `assets/` resolves to an existing file.
+2. **Manual trial:** Pan runs these in a real project. For each new or changed item, give Pan:
+   - one natural prompt that should trigger it, without naming the item;
+   - one nearby prompt that should not trigger it;
+   - the observable behaviors to confirm on a full run (e.g. "stops and asks before choosing X").
+
+## Git
+
+- **Never commit, push, or create branches.** Pan commits manually.
+- When a change is ready, propose a Conventional Commits message with the item name as scope, e.g. `feat(implement-task): add contract step`.
