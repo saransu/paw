@@ -85,6 +85,7 @@ Ask the user for:
   - specs:  {vault}/specs    # syncable to Confluence
   - input:  {vault}/input    # files the agent reads
   - output: {vault}/output   # files the agent produces
+  - design: {vault}/design   # screens, API spec, events, data model; syncable
 - contracts: <path>
   # one dir per service: {contracts}/{service}/
 - services:
@@ -112,7 +113,7 @@ Propose the changes as a diff. Apply only the changes the user approves.
 
 From the approved `## paw` values, list each directory that does not exist:
 
-- `{vault}/specs`, `{vault}/input`, `{vault}/output`
+- `{vault}/specs`, `{vault}/input`, `{vault}/output`, `{vault}/design`
 - `{contracts}/{service}/` for `service` and for every service in `services`
 
 Create them after the user approves. Never create a directory outside the approved paths.

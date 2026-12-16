@@ -52,6 +52,7 @@ Skills read project settings from a `## paw` section in the target project's `CL
   - specs:  {vault}/specs    # syncable to Confluence
   - input:  {vault}/input    # files the agent reads
   - output: {vault}/output   # files the agent produces
+  - design: {vault}/design   # screens, API spec, events, data model; syncable
 - contracts: ../project-vault/contracts
   # one dir per service: {contracts}/{service}/
 - services:
@@ -66,6 +67,7 @@ Skills read project settings from a `## paw` section in the target project's `CL
 | `vault/specs` | Functional and non-functional specs, one directory per module. Must stay syncable to the project's central knowledge base (e.g. Confluence). Format, layout, and IDs: the `paw-spec` skill. |
 | `vault/input` | Files supplied as input, e.g. source material for a PRD or inputs for a task. Skills read from here and never modify it. |
 | `vault/output` | Files produced by the agent. |
+| `vault/design` | Current-state screens, API spec, events, and data model, one directory per module, plus project-wide conventions. Must stay syncable alongside specs. Format: the `paw-system-design` skill. |
 | `contracts` | Atomic units of work the agent builds against, with one directory per service: `{contracts}/{service}/`. Format and rules: the `paw-contract` skill. |
 | `services` | Name → path of every other service the project interacts with. Excludes `service`, except in a parent-directory CLAUDE.md, where it lists every repo. |
 
@@ -73,6 +75,7 @@ Skills read project settings from a `## paw` section in the target project's `CL
 - If a required setting is missing, the skill must stop, ask the user for the value, and then offer to add it to the target project's `## paw` section. Never fall back to a guessed default.
 - Any change to these keys or their meaning must be applied to every skill that reads them in the same change.
 - Any skill, command, or agent that reads or writes specs must load the `paw-spec` skill.
+- Any skill, command, or agent that reads or writes `{vault}/design` must load the `paw-system-design` skill.
 - Any skill, command, or agent that reads or writes contracts must load the `paw-contract` skill.
 
 ## Verification

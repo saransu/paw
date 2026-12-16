@@ -12,9 +12,15 @@ supersedes: []
 
 {What this task delivers toward its acceptance criteria.}
 
+## Design
+
+- {design page path}: {what changes}
+
+{Delete this section if no API endpoint, event, or entity page is implemented or changed.}
+
 ## Interface
 
-{Exact request/response, event payload, or schema, including errors. Delete this section if no interface used by another service changes.}
+{Exact schema of an interface with no design page (e.g. a file format or a third-party webhook), including errors. Delete this section if none changes.}
 
 ## Implementation
 

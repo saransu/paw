@@ -4,7 +4,7 @@ A contract is one atomic task for one service: small enough to implement and ver
 
 - Specs define what the system must do.
 - Contracts are the ordered changes that deliver it.
-- The code is the source of truth for the current state. For the current interface, read the code or its schema (e.g. OpenAPI), not the contracts.
+- The design tree in `{vault}/design` (the `paw-system-design` skill) is the current state of the API, events, and data model. Never read the current interface from contracts.
 
 ## IDs
 
@@ -42,8 +42,11 @@ supersedes: []
 ## Goal
 What this task delivers toward its acceptance criteria.
 
+## Design
+The approved design pages this task implements or changes, by path, and what changes on each.
+
 ## Interface
-Exact request/response, event payload, or schema, including errors.
+Exact schema of an interface with no design page (e.g. a file format or a third-party webhook), including errors.
 
 ## Implementation
 What to build in this service.
@@ -62,13 +65,13 @@ Tests or checks that confirm it is done, each mapped to an acceptance criterion 
 | `depends_on` | Inline list of contract IDs (any service) that must be `done` first. `[]` if none. |
 | `supersedes` | Inline list of `done` contract IDs whose interface this contract changes. `[]` if none. |
 
-Sections `## Goal`, `## Implementation`, and `## Verification` are required. `## Interface` is present only when the task changes an interface another service uses.
+Sections `## Goal`, `## Implementation`, and `## Verification` are required. `## Design` is present only when the task implements or changes an API endpoint, event, or entity in `{vault}/design`; each page it lists must be `approved`. `## Interface` is present only when the task changes an interface another service uses that has no design page.
 
 ## Rules
 
 1. **One service, one task.** A story or AC that spans services gets one contract per service.
 2. **Every contract traces to a story.** For internal work (migrations, refactors) with no user-facing story, a technical story with acceptance criteria is added to the spec first.
-3. **Interfaces are defined once, by the provider.** Consumer contracts reference the provider's contract by ID and list it in `depends_on`; they never copy the interface.
+3. **Interfaces are defined once.** API endpoints, events, and entities are defined on their design pages; other interfaces in the provider's contract. Consumer contracts reference them and list the provider's contract in `depends_on`; they never copy the interface.
 4. **Status flow:** `draft` → `approved` → `done`.
    - `approved`: set only on the user's explicit approval of that contract.
    - `done`: set only after the contract's Verification passes.

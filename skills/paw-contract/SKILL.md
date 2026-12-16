@@ -24,17 +24,17 @@ Before reading or writing any contract, load [the format](references/format.md).
 
 ## Settings
 
-Read the `## paw` section of the current project's CLAUDE.md: `service`, `contracts`, `services`, and `vault` (for `{vault}/specs`). If a needed key is missing, stop, ask the user for the value, and offer to add it to `## paw`.
+Read the `## paw` section of the current project's CLAUDE.md: `service`, `contracts`, `services`, and `vault` (for `{vault}/specs` and `{vault}/design`). If a needed key is missing, stop, ask the user for the value, and offer to add it to `## paw`.
 
 ## Write contracts
 
 1. Read the story and its acceptance criteria in `{vault}/specs`.
 2. Read existing contracts for that story under `{contracts}/*/`, and any contract they depend on. Do not duplicate work already covered.
 3. For each acceptance criterion, determine which services must change. Read those services' code (paths from `services`) when needed to decide.
-4. For each interface change, identify the provider service. Its contract defines the interface; consumer contracts depend on it.
+4. For each API endpoint, event, or entity involved, find its page in `{vault}/design`. It must be `approved`; if it is missing or not approved, stop and report that the design is needed first. For an interface with no design page, identify the provider service; its contract defines the interface. Consumer contracts depend on the provider's contract.
 5. Propose the contract list before writing any file:
 
-   | Contract ID | Title | Acceptance criteria | Depends on | Interface |
+   | Contract ID | Title | Acceptance criteria | Depends on | Design pages / Interface |
    |---|---|---|---|---|
 
    Resolve every undecided point (owner, interface shape, error cases, ordering) with the `paw-grill` skill. A contract cannot be written with a deferred item; leave it out of the list instead. Wait for the user's approval of the list.
@@ -52,7 +52,8 @@ Read the `## paw` section of the current project's CLAUDE.md: `service`, `contra
    With no files, it checks every contract. Relative file paths may be given from `<contracts_dir>`. It checks paths, IDs, fields, list references, required sections, and that contracts `done` at git `HEAD` are unchanged.
 2. Check what the script cannot:
    - Each contract is one task for one service.
-   - Each interface is defined only in the provider's contract; consumers reference it by ID.
+   - Each design page listed under Design exists and is `approved`.
+   - Each interface without a design page is defined only in the provider's contract; consumers reference it by ID.
    - Every acceptance criterion listed is covered in Goal and mapped in Verification.
    - Contract content matches the current spec.
 3. Report each error with its contract ID. Propose fixes; apply only those the user approves.
