@@ -12,7 +12,9 @@ skills/<name>/assets/           # optional templates/files the skill copies
 agents/<name>.md                # subagent definitions
 commands/<name>.md              # slash commands
 workflows/<name>.js             # Workflow scripts
-scripts/lint.sh                 # repo validation
+scripts/lint.sh                 # repo validation (make lint)
+scripts/link.sh                 # symlink installer (make link)
+Makefile
 ```
 
 ## Installation
@@ -26,8 +28,9 @@ Each item is symlinked into `~/.claude/`; this repo is the source of truth.
 | `commands/<name>.md` | `~/.claude/commands/<name>.md` |
 | `workflows/<name>.js` | `~/.claude/workflows/<name>.js` |
 
-- Before creating a symlink, check the target path. Never overwrite an existing file or a symlink that points outside this repo; report it and ask.
-- When adding, renaming, or deleting an item, create, update, or remove its symlink in the same change.
+- Install with `make link`. Override the directory with `make link CLAUDE_DIR=/path`. It exits with an error if the directory does not exist.
+- `make link` never overwrites an existing file or a symlink that points outside this repo; it reports each as a conflict and exits non-zero. Report conflicts to Pan; never resolve them by deleting the target.
+- `make link` does not remove symlinks for deleted or renamed items. When deleting or renaming an item, remove its old symlink in the same change.
 
 ## Authoring rules
 
@@ -73,7 +76,7 @@ Skills read project settings from a `## paw` section in the target project's `CL
 
 Run both checks before reporting a change as done.
 
-1. **Lint:** `scripts/lint.sh` must pass. It checks that:
+1. **Lint:** `make lint` must pass. It checks that:
    - each `SKILL.md`, agent, and command has frontmatter with non-empty `name` and `description`;
    - `name` matches the folder or file name;
    - `description` is within the length limit;
