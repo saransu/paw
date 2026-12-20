@@ -1,6 +1,6 @@
 ---
 name: pawbuild
-description: Implement approved paw contracts — readiness check, waves in dependency order with parallel paw-implementer agents (model sized per contract), independent paw-code-reviewer review, fix loop, and a done gate with evidence for the user to confirm.
+description: Implement approved paw contracts — readiness check, waves in dependency order with parallel paw-implementer agents (model sized per contract), one independent paw-code-reviewer pass per wave with full checks, fix loop, and a done gate with evidence for the user to confirm.
 argument-hint: "[story IDs or contract IDs]"
 ---
 
@@ -36,23 +36,26 @@ Show the plan and confirm it with the user:
 
 ## 3. Implement a wave
 
-1. Spawn one `paw-implementer` per contract in the wave, in a single message, with the chosen model: contract ID and the absolute contracts, specs, and design directories and repo path, resolved per `paw-workspace`. Contracts for the same repo go in separate, sequential spawns.
+1. Spawn one `paw-implementer` per contract in the wave, in a single message, with the chosen model: contract ID and the absolute contracts, specs, and design directories and repo path, resolved per `paw-workspace`. Contracts for the same repo go in separate, sequential spawns. Implementers run only their own tests; the full checks run once in the wave review.
 2. For each report:
    - **Questions:** ask the user, then send the answers to the same implementer and let it continue.
    - **Blockers:** readiness or drift stops that contract. Report it to the user; drift is fixed in the spec, design, or contract with its owning skill before the contract is resumed.
 
-## 4. Review
+## 4. Review the wave
 
-1. For each implemented contract, spawn `paw-code-reviewer` with the contract ID, the same absolute paths, and the changed files.
-2. Send blocking findings back to the same implementer to fix, then review again. After 3 rounds with blocking findings left, stop and ask the user how to proceed.
-3. Show suggestions to the user; send only the approved ones to the implementer.
-4. Ask the user the reviewer's questions.
+Start once every implementer in the wave has reported `implemented` or been stopped by a blocker.
+
+1. Spawn one `paw-code-reviewer` for the whole wave with the absolute contracts, specs, and design directories and, for each implemented contract, its ID, repo path, and changed files.
+2. Send each blocking finding to the implementer of the contract it names. A finding that names no contract (such as a failed repo-wide check) goes to the implementer of the contract that changed the failing code; if that is unclear, ask the user. Implementers in the same repo fix one after another.
+3. Review again with a new `paw-code-reviewer` given only the contracts that changed in the fix, plus the full checks of their repos. After 3 rounds with blocking findings left, stop and ask the user how to proceed.
+4. Show suggestions to the user; send only the approved ones to the matching implementer.
+5. Ask the user the reviewer's questions.
 
 ## 5. Done gate
 
 For each contract with no blocking findings:
 
-1. Present the `paw-build` definition-of-done evidence from the implementer's and reviewer's reports, plus new tokens, new dependencies, and out-of-scope findings.
+1. Present the `paw-build` definition-of-done evidence from the implementer's report and the wave review: tests, lint, type check, and build come from the reviewer's full checks, plus new tokens, new dependencies, and out-of-scope findings.
 2. When the user confirms, set the contract to `done` (the `paw-contract` skill) and record it in its design pages (the `paw-system-design` skill: Record a done contract).
 
 Start the next wave once every contract its contracts depend on is `done`.

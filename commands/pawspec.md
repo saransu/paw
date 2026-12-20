@@ -46,7 +46,7 @@ Every candidate must map to a story, or the user must mark it out of scope or dr
 
 ## 5. Interview and write
 
-For each story, follow `paw-spec` Write stories steps 4–5. Pre-fill answers from the mapped candidates and show them for confirmation instead of asking again. Carry each candidate's source into Sources.
+For each story, follow `paw-spec` Write stories steps 4–5: the user confirms the business ACs one by one, then skims the derived ACs. Pre-fill answers from the mapped candidates and show them for confirmation instead of asking again. Carry each candidate's source into Sources.
 
 ## 6. Review
 
@@ -56,7 +56,7 @@ For each story, follow `paw-spec` Write stories steps 4–5. Pre-fill answers fr
 
 ## 7. Report
 
-- Stories written: ID, title, path.
+- Stories written: ID, title, path, and counts of business ACs and ACs.
 - Open questions per story.
 - Candidates marked out of scope or dropped.
 - Next step: the user reviews and approves each story, then plans approved stories with `/pawplan`.

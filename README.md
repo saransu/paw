@@ -13,9 +13,9 @@ raw input ──/pawspec──▶ specs ──/pawplan──▶ design + contrac
 | Step | Command | What it does | Produces |
 |---|---|---|---|
 | 0 | `/pawup [path]` | Writes or audits the project's CLAUDE.md, including its `## paw` settings block, and creates the vault and contract directories. Works in one repo or in a parent directory of several repos. | `CLAUDE.md`, vault, contracts dir |
-| 1 | `/pawspec [input]` | Extracts requirements from meeting notes, PRDs, or vague requests, interviews you, and writes draft user stories with Given/When/Then acceptance criteria, then reviews them. | `{vault}/specs/` |
+| 1 | `/pawspec [input]` | Extracts requirements from meeting notes, PRDs, or vague requests, interviews you, and writes draft user stories, then reviews them. Each story has two layers of Given/When/Then acceptance criteria: 4–6 business ACs you confirm, and granular ACs the agents derive and build against. | `{vault}/specs/` |
 | 2 | `/pawplan [story IDs]` | For approved stories: mockups for UI-heavy screens, data model, API, and events, each independently reviewed, then contracts per service. You approve after every step. | `{vault}/design/`, `{contracts}/{service}/` |
-| 3 | `/pawbuild [IDs]` | Implements approved contracts in dependency-ordered waves with parallel implementer agents, reviews each with an independent reviewer, loops on fixes, and asks you to confirm "done" against the evidence. | Code and tests in each service repo |
+| 3 | `/pawbuild [IDs]` | Implements approved contracts in dependency-ordered waves with parallel implementer agents that run only their own tests, then reviews each finished wave with one independent reviewer that runs the full checks, loops on fixes, and asks you to confirm "done" against the evidence. | Code and tests in each service repo |
 
 ## Install
 
@@ -65,7 +65,7 @@ Claude loads these when your request matches, or when a command or agent needs t
 |---|---|
 | [`paw-workspace`](skills/paw-workspace/SKILL.md) | The `## paw` settings block and path resolution |
 | [`paw-grill`](skills/paw-grill/SKILL.md) | Interviewing the user until every decision is resolved |
-| [`paw-spec`](skills/paw-spec/SKILL.md) | Stories, acceptance criteria, and their IDs (`ORD-01`, `ORD-01-AC02`) |
+| [`paw-spec`](skills/paw-spec/SKILL.md) | Stories, business and granular acceptance criteria, and their IDs (`ORD-01`, `ORD-01-BAC01`, `ORD-01-AC02`) |
 | [`paw-mockup`](skills/paw-mockup/SKILL.md) | 2–3 HTML layout options for a new screen, then the approved choice |
 | [`paw-system-design`](skills/paw-system-design/SKILL.md) | The `{vault}/design` tree: screens, conventions, data model, API, events |
 | [`paw-contract`](skills/paw-contract/SKILL.md) | Per-service units of work that deliver acceptance criteria |
@@ -83,8 +83,8 @@ Commands spawn these for isolated work. Reviewers never wrote the work they revi
 | `paw-extractor` | Extracts requirement candidates from raw input (read-only) |
 | `paw-spec-reviewer` | Reviews draft stories (read-only) |
 | `paw-system-design-reviewer` | Reviews design pages against stories and conventions (read-only) |
-| `paw-implementer` | Implements exactly one contract, with tests |
-| `paw-code-reviewer` | Reviews one contract's implementation (read-only) |
+| `paw-implementer` | Implements exactly one contract, with tests; runs only its own tests |
+| `paw-code-reviewer` | Reviews a whole wave of contracts and runs each repo's full checks (read-only) |
 
 ## Repository layout
 

@@ -8,9 +8,17 @@ What to ask when writing a story. The `paw-grill` skill defines how to ask: roun
 - What capability do they need, and what benefit does it give them?
 - Is this one story or several? Split if it has more than one actor goal.
 
+## Business acceptance criteria
+
+Ask the user:
+
+- What outcomes must hold for the business to call this story done? Aim for 4–6.
+- For each: in what situation, after what action, with what result for the actor or the business?
+- Which outcomes matter most if the story is cut?
+
 ## Acceptance criteria
 
-For the main path and for each item below that applies, ask for the exact precondition, action, and observable outcome:
+Derive these per business AC. For the main path and for each item below that applies, find the exact precondition, action, and observable outcome in the sources; ask the user for each one that is missing:
 
 - **Invalid input:** missing, malformed, or out-of-range values.
 - **Permissions:** unauthenticated user, wrong role, another user's resource.

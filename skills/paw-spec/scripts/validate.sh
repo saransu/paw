@@ -17,7 +17,7 @@ shift
 
 errors=0
 checked=0
-SECTIONS="User story|Acceptance criteria|Business rules|Out of scope|Dependencies|Non-functional requirements|Open questions|Sources"
+SECTIONS="User story|Business acceptance criteria|Acceptance criteria|Business rules|Out of scope|Dependencies|Non-functional requirements|Open questions|Sources"
 
 err() {
   printf 'ERROR %s: %s\n' "${1#"$SPECS"/}" "$2"
@@ -125,30 +125,47 @@ check_story() {
   section_body "$file" "User story" | grep -Eq '^As an? .+, I want .+, so that .+\.$' \
     || err "$file" "user story must be 'As a <role>, I want <capability>, so that <benefit>.'"
 
-  # Acceptance criteria.
+  # Business acceptance criteria and acceptance criteria.
   report "$file" < <(awk -v sid="$id" '
     function finish() {
       if (cur != "" && !removed) {
         if (state < 3) print cur ": must have Given, When, and Then in that order"
+        if (kind == "AC" && sup == "") print cur ": must start with \"Supports: " sid "-BAC{NN}\""
       }
-      if (cur != "" && removed && !reason) print cur ": removed AC must state \"Removed: {reason}.\""
+      if (cur != "" && removed && !reason) print cur ": removed " kind " must state \"Removed: {reason}.\""
       cur = ""
     }
-    /^## / { if (insec) finish(); insec = ($0 == "## Acceptance criteria"); next }
-    !insec || !NF { next }
-    /^### / {
+    /^## / {
       finish()
-      if ($0 !~ ("^### " sid "-AC[0-9][0-9] — .+")) { print "AC heading must be \"### " sid "-AC{NN} — {Title}\": " $0; next }
-      cur = substr($0, 5, length(sid) + 5)
-      removed = ($0 ~ /\(Removed\)[ \t]*$/); reason = 0; state = 0
-      if (seen[cur]++) print cur ": duplicate AC ID"
-      if (cur <= last) print cur ": AC IDs must be in ascending order"
-      last = cur
-      if (!removed) active++
+      kind = ""
+      if ($0 == "## Business acceptance criteria") kind = "BAC"
+      else if ($0 == "## Acceptance criteria") kind = "AC"
       next
     }
-    cur == "" { print "content before the first AC heading: " $0; next }
+    kind == "" || !NF { next }
+    /^### / {
+      finish()
+      if ($0 !~ ("^### " sid "-" kind "[0-9][0-9] — .+")) { print kind " heading must be \"### " sid "-" kind "{NN} — {Title}\": " $0; next }
+      cur = substr($0, 5, length(sid) + length(kind) + 3)
+      removed = ($0 ~ /\(Removed\)[ \t]*$/); reason = 0; state = 0; sup = ""
+      if (seen[cur]++) print cur ": duplicate " kind " ID"
+      if (cur <= last[kind]) print cur ": " kind " IDs must be in ascending order"
+      last[kind] = cur
+      if (!removed) {
+        active[kind]++
+        if (kind == "BAC") bac[cur] = 1
+      } else if (kind == "BAC") gone[cur] = 1
+      next
+    }
+    cur == "" { print "content before the first " kind " heading: " $0; next }
     removed { if ($0 ~ /^Removed: .+\.$/) reason = 1; next }
+    kind == "AC" && /^Supports: / {
+      if (state != 0 || sup != "") { print cur ": Supports must come once, before Given"; sup = "x"; next }
+      sup = substr($0, 11); sub(/[ \t]+$/, "", sup)
+      if (sup !~ ("^" sid "-BAC[0-9][0-9]$")) print cur ": Supports must name one business AC of " sid ": " $0
+      else { ref[cur] = sup; order[++nref] = cur }
+      next
+    }
     /^- \*\*(Given|When|Then|And)\*\* / {
       kw = $0; sub(/^- \*\*/, "", kw); sub(/\*\*.*/, "", kw)
       if (kw == "Given") { if (state != 0) print cur ": Given must come first, once"; state = 1 }
@@ -157,8 +174,19 @@ check_story() {
       else if (state == 0) print cur ": And must follow Given, When, or Then"
       next
     }
-    { print cur ": lines must start with - **Given**, **When**, **Then**, or **And**: " $0 }
-    END { finish(); if (!active) print "must have at least one acceptance criterion" }
+    { print cur ": lines must start with " (kind == "AC" ? "Supports:, " : "") "- **Given**, **When**, **Then**, or **And**: " $0 }
+    END {
+      finish()
+      if (!active["BAC"]) print "must have at least one business acceptance criterion"
+      if (!active["AC"]) print "must have at least one acceptance criterion"
+      for (i = 1; i <= nref; i++) {
+        a = order[i]; b = ref[a]
+        if (b in gone) print a ": supports removed business AC " b
+        else if (!(b in bac)) print a ": supports unknown business AC " b
+        else used[b] = 1
+      }
+      for (b in bac) if (!(b in used)) print b ": no acceptance criterion supports it"
+    }
   ' "$file")
 
   [ "$(section_body "$file" "Sources")" != "None." ] || err "$file" "Sources must list at least one source"

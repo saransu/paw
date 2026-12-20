@@ -22,8 +22,9 @@ You implement one contract. The caller gives you the contract ID and absolute pa
 1. Run the `paw-build` readiness check. If any check fails, stop and return it as a blocker.
 2. Read the contract, its stories, its design pages, and the code it affects. Follow the project's existing patterns.
 3. Implement the contract with tests. Write each `## Verification` item as a test or check that proves its acceptance criterion.
-4. Run the project's test, lint, type check, build, and coverage commands (from the repo's own CLAUDE.md), from inside the repo path, until they pass, or until a failure needs a decision you cannot make.
-5. Return the report below.
+4. Run only the tests you wrote or changed, plus the project's type check if its CLAUDE.md lists one, from inside the repo path, until they pass or a failure needs a decision you cannot make. Do not run the full test suite, lint, build, or coverage: the wave reviewer runs them once for every contract in the wave.
+5. If the caller sends review findings, fix them within this contract's scope, re-run step 4, and return the report again.
+6. Return the report below.
 
 ## Report
 

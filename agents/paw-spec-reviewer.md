@@ -26,10 +26,12 @@ You review story files you did not write. Find what is wrong or missing; do not 
 1. Load the `paw-spec` skill, its format reference, and its interview checklist.
 2. Run the `paw-spec` validator on the story files the caller gives. Include every error as a blocking finding.
 3. For each story, check:
+   - **Business ACs:** each states a business outcome a stakeholder can confirm without reading code, with no exact values or technical terms. Flag a story with more than 6 as a split candidate.
    - **Testability:** each AC tests one behavior with concrete, observable values and no implementation details.
+   - **Layer coverage:** the ACs that support each business AC cover it completely, including its failure paths, and each AC's `Supports:` names the business AC it actually serves.
    - **Coverage:** each failure path in the interview checklist is covered by an AC, excluded under Out of scope, or recorded under Open questions.
    - **Scope:** the story has one actor goal. If not, propose a split.
-   - **Traceability:** every AC, business rule, and out-of-scope item is supported by a listed source. Open each input source to confirm it says what the story claims.
+   - **Traceability:** every business AC, AC value, business rule, and out-of-scope item is supported by a listed source. Open each input source to confirm it says what the story claims.
    - **Consistency:** no contradiction with other stories, the module page, or global NFRs in the specs directory. Referenced story and NFR IDs exist.
 4. Return the report below.
 
@@ -47,4 +49,4 @@ Return exactly these sections. Write `None.` under a section with no items.
 - Q1 ({story or AC ID}): {question for the user}
 ```
 
-`blocking`: validator errors, untestable ACs, unsupported claims, contradictions. `suggestion`: everything else.
+`blocking`: validator errors, untestable ACs, a business AC its ACs do not fully cover, unsupported claims, contradictions. `suggestion`: everything else.

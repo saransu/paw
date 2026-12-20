@@ -11,9 +11,19 @@ status: draft
 
 As a {role}, I want {capability}, so that {benefit}.
 
+## Business acceptance criteria
+
+### {storyID}-BAC01 — {Title}
+
+- **Given** {business situation}
+- **When** {what the actor or system does}
+- **Then** {business outcome}
+
 ## Acceptance criteria
 
 ### {storyID}-AC01 — {Title}
+
+Supports: {storyID}-BAC01
 
 - **Given** {precondition}
 - **When** {action or event}
