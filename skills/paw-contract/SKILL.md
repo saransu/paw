@@ -31,7 +31,7 @@ Resolve paths with the `paw-workspace` skill. This skill needs `contracts`, `ser
 1. Read the story and its acceptance criteria in `{vault}/specs`.
 2. Read existing contracts for that story under `{contracts}/*/`, and any contract they depend on. Do not duplicate work already covered.
 3. For each acceptance criterion, determine which services must change. Read those services' code (paths from `services`) when needed to decide.
-4. For each API endpoint, event, or entity involved, find its page in `{vault}/design`. It must be `approved`; if it is missing or not approved, stop and report that the design is needed first. For an interface with no design page, identify the provider service; its contract defines the interface. Consumer contracts depend on the provider's contract.
+4. For each API endpoint, event, or entity involved, find its page in `{vault}/design`. It must be `approved`; if it is missing or not approved, stop and report that the design is needed first. For an interface with no design page, identify the provider service; its contract defines the interface. Set `depends_on` by the dependency rules in the format.
 5. Propose the contract list before writing any file:
 
    | Contract ID | Title | Acceptance criteria | Depends on | Design pages / Interface |

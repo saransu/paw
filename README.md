@@ -15,7 +15,7 @@ raw input ──/pawspec──▶ specs ──/pawplan──▶ design + contrac
 | 0 | `/pawup [path]` | Writes or audits the project's CLAUDE.md, including its `## paw` settings block, and creates the vault and contract directories. Works in one repo or in a parent directory of several repos. | `CLAUDE.md`, vault, contracts dir |
 | 1 | `/pawspec [input]` | Extracts requirements from meeting notes, PRDs, or vague requests, interviews you, and writes draft user stories, then reviews them. Each story has two layers of Given/When/Then acceptance criteria: 4–6 business ACs you confirm, and granular ACs the agents derive and build against. | `{vault}/specs/` |
 | 2 | `/pawplan [story IDs]` | For approved stories: mockups for UI-heavy screens, data model, API, and events, each independently reviewed, then contracts per service. You approve after every step. | `{vault}/design/`, `{contracts}/{service}/` |
-| 3 | `/pawbuild [IDs]` | Implements approved contracts in dependency-ordered waves with parallel implementer agents that run only their own tests, then reviews each finished wave with one independent reviewer that runs the full checks, loops on fixes, and asks you to confirm "done" against the evidence. | Code and tests in each service repo |
+| 3 | `/pawbuild [IDs]` | Implements approved contracts in dependency-ordered waves with parallel implementer agents (also within one repo, when their files do not overlap). A quick automated check runs between waves, and risky contracts are reviewed early. After the last wave, one independent reviewer per repo runs the full checks, then a live check tests the business ACs against the running app when the project's CLAUDE.md has a `## Live check` section. You confirm "done" once, at the end. An interrupted run can be resumed. | Code and tests in each service repo |
 
 ## Install
 
@@ -69,7 +69,7 @@ Claude loads these when your request matches, or when a command or agent needs t
 | [`paw-mockup`](skills/paw-mockup/SKILL.md) | 2–3 HTML layout options for a new screen, then the approved choice |
 | [`paw-system-design`](skills/paw-system-design/SKILL.md) | The `{vault}/design` tree: screens, conventions, data model, API, events |
 | [`paw-contract`](skills/paw-contract/SKILL.md) | Per-service units of work that deliver acceptance criteria |
-| [`paw-build`](skills/paw-build/SKILL.md) | Rules for implementing a contract and the definition of done |
+| [`paw-build`](skills/paw-build/SKILL.md) | Rules for implementing a contract, the definition of done, the run log, and the live check |
 | [`paw-backend`](skills/paw-backend/SKILL.md) | Backend conventions: layering, adapters, tests, migrations |
 | [`paw-frontend`](skills/paw-frontend/SKILL.md) | Frontend conventions: components, logic vs display, tests |
 | [`paw-design`](skills/paw-design/SKILL.md) | Visual rules: theme tokens, spacing grid, typography, color |
@@ -84,7 +84,8 @@ Commands spawn these for isolated work. Reviewers never wrote the work they revi
 | `paw-spec-reviewer` | Reviews draft stories (read-only) |
 | `paw-system-design-reviewer` | Reviews design pages against stories and conventions (read-only) |
 | `paw-implementer` | Implements exactly one contract, with tests; runs only its own tests |
-| `paw-code-reviewer` | Reviews a whole wave of contracts and runs each repo's full checks (read-only) |
+| `paw-code-reviewer` | Reviews the contracts built in one repo and runs its full checks (read-only) |
+| `paw-live-checker` | Checks business ACs against the running app in a local or dev environment (edits no files) |
 
 ## Repository layout
 

@@ -62,7 +62,7 @@ Tests or checks that confirm it is done, each mapped to an acceptance criterion 
 | `service` | Equals the `{service}` directory. |
 | `status` | `draft`, `approved`, or `done`. |
 | `acceptance_criteria` | Inline list, at least one. All from the filename's story; includes the filename's AC, which is the lowest. |
-| `depends_on` | Inline list of contract IDs (any service) that must be `done` first. `[]` if none. |
+| `depends_on` | Inline list of contract IDs (any service) that must be built first. The `paw-build` skill defines when one is ready to build on. `[]` if none. |
 | `supersedes` | Inline list of `done` contract IDs whose interface this contract changes. `[]` if none. |
 
 Sections `## Goal`, `## Implementation`, and `## Verification` are required. `## Design` is present only when the task implements or changes an API endpoint, event, or entity in `{vault}/design`; each page it lists must be `approved`. `## Interface` is present only when the task changes an interface another service uses that has no design page.
@@ -71,9 +71,14 @@ Sections `## Goal`, `## Implementation`, and `## Verification` are required. `##
 
 1. **One service, one task.** A story or AC that spans services gets one contract per service.
 2. **Every contract traces to a story.** For internal work (migrations, refactors) with no user-facing story, a technical story with acceptance criteria is added to the spec first.
-3. **Interfaces are defined once.** API endpoints, events, and entities are defined on their design pages; other interfaces in the provider's contract. Consumer contracts reference them and list the provider's contract in `depends_on`; they never copy the interface.
-4. **Status flow:** `draft` → `approved` → `done`.
+3. **Interfaces are defined once.** API endpoints, events, and entities are defined on their design pages; other interfaces in the provider's contract. Consumer contracts reference them; they never copy the interface.
+4. **Depend only on what must exist first.** A consumer contract does not list the provider's contract in `depends_on` when the interface has an approved design page: both sides build against the page and can run at the same time. List the provider's contract when either holds:
+   - The interface has no design page.
+   - A `## Verification` item needs the provider running (e.g. an end-to-end test).
+
+   Dependencies on code in the same service (e.g. an endpoint on its migration) are always listed.
+5. **Status flow:** `draft` → `approved` → `done`.
    - `approved`: set only on the user's explicit approval of that contract.
    - `done`: set only when the `paw-build` definition of done holds and the user confirms.
    - Readiness for implementation is defined by the `paw-build` skill.
-5. **`done` is immutable.** To change what a done contract delivered, write a new contract that lists it in `supersedes`. The superseded contract stays unchanged.
+6. **`done` is immutable.** To change what a done contract delivered, write a new contract that lists it in `supersedes`. The superseded contract stays unchanged.

@@ -50,6 +50,7 @@ Resolve these with `paw-grill`. Items the user defers are listed under open item
 - Guardrails: things an agent must never do in this project.
 - Facts discovery left uncertain or contradictory.
 - `## paw` values, as defined by the `paw-workspace` skill: `service` (this repo's service name), `vault`, `contracts`, and `services` (name and path of every other service). Always ask, even when a candidate exists; offer candidates as options. In parent mode, ask for each repo's `service` name once and reuse it as that repo's name in every other `services` list.
+- Live check settings, as defined by the live check reference of the `paw-build` skill, so built stories can be checked in the running app. The user may defer them.
 - In parent mode: what each repo is responsible for and how the repos interact (APIs, events, shared databases).
 
 ## 4. Draft CLAUDE.md
@@ -78,6 +79,10 @@ Resolve these with `paw-grill`. Items the user defers are listed under open item
 
 <What an agent must never do here.>
 
+## Live check
+
+<The section defined by the `paw-build` skill.>
+
 ## paw
 
 <The block defined by the `paw-workspace` skill, in repo mode.>
@@ -86,6 +91,7 @@ Resolve these with `paw-grill`. Items the user defers are listed under open item
 **Parent mode** — one CLAUDE.md per in-scope repo (as above), plus one at the parent:
 
 - `# <System name>`, purpose, a table of repos (name, path, responsibility), how the repos interact, and the shared `## paw` block. The parent block is the `paw-workspace` block in parent mode: no `service`, every in-scope repo under `services`.
+- `## Live check` goes in the parent's CLAUDE.md for the system as a whole, and in a repo's own only if the repo can be checked alone.
 - Paths in each `## paw` block are relative to the directory containing that CLAUDE.md. The parent and every repo must resolve to the same vault and contracts directories (the `paw-workspace` skill).
 
 Omit any section you have no verified content for. Keep every line specific to this project; leave out generic advice.
@@ -94,7 +100,7 @@ Omit any section you have no verified content for. Keep every line specific to t
 
 If a CLAUDE.md already exists, do not rewrite it. Compare it against the discovered facts and the draft structure, then report:
 
-- Missing sections or missing `## paw` keys.
+- Missing sections, including `## Live check`, or missing `## paw` keys.
 - Stale facts: commands, paths, or tools that no longer exist.
 - Contradictions with the code.
 
